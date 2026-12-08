@@ -73,3 +73,13 @@ docker network rm avlab
   network; they hold known lab credentials.
 
 Detection tool: <https://github.com/guyu223/tools/tree/main/sso-identity-lint>
+
+## Matrix
+
+`matrix.sh` runs V1–V13, F1–F8 and the email variant against the running lab and prints one line per case. It expects `./lab.sh` to have finished (`.env.lab`, `wp.env`, `av-wp`, `av-db`, both AVideo containers).
+
+```bash
+./matrix.sh
+```
+
+The output matches the article's "同一路径的另一种写法" table: V4/V9 `HIT admin`, V10 `HIT`, V12/V13 `MISS`, F1/F5 `MISS`, F3/F4/F6/F7/F8 bound to `18080:4/4/5/6/7`, email variant creates a new account instead of selecting the victim.
