@@ -1,0 +1,9 @@
+{
+  "name": "mcp-ssrf-probe",
+  "version": "1.0.0",
+  "description": "Probe MCP servers for SSRF blind spots: drives every fetch-like tool through a bypass matrix (loopback/private direct, file://, redirects, decimal IP, IPv4-mapped IPv6) and reports entry-block / exit-block / content-leak / file-leak per tool x vector.",
+  "license": "MIT",
+  "bin": { "mcp-ssrf-probe": "bin/mcp-ssrf-probe.js" },
+  "engines": { "node": ">=18" },
+  "repository": "https://github.com/guyu223/tools/tree/main/mcp-ssrf-probe"
+}
