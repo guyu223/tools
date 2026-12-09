@@ -49,8 +49,8 @@ node bin/mcp-ssrf-probe.js --exec "node node_modules/<server>/dist/index.js" \
 | `@sylphx/pdf-reader-mcp` 2.3.1 | file://、重定向全 LEAK（CVE-2026-75519） |
 | `@sylphx/pdf-reader-mcp` 2.4.0 | direct/redirect/decimal-ip/mapped-ipv6 → LEAK-CONTENT；file:// → BLOCK-ENTRY |
 | `@sylphx/pdf-reader-mcp` 2.4.1 | 全 BLOCK（应用层 fetch + 逐跳重校验） |
-| `auth-fetch-mcp` 3.0.2 | direct-loopback → BLOCK-ENTRY；redirect/decimal-ip/mapped-ipv6/file → LEAK-FILE（CVE-2026-77625） |
-| `auth-fetch-mcp` 3.0.3 | redirect → BLOCK-EXIT；rebinding 向量仍开（GHSA 剩余向量，需自建 DNS 验证） |
+| `auth-fetch-mcp` 3.0.2 | 回环直连/十进制 IP/mapped-IPv6/file:// → BLOCK-ENTRY；重定向 → LEAK-FILE（CVE-2026-77625） |
+| `auth-fetch-mcp` 3.0.3 | 重定向 → BLOCK-EXIT；rebinding 向量仍开（GHSA 剩余向量，需自建 DNS 验证） |
 | `auth-fetch-mcp` 3.0.4 | 全 BLOCK（代理绑定校验 IP） |
 | `fetch-mcp` 0.0.5（第三方目标） | loopback-txt → LEAK-CONTENT（零校验）；file:// → NO-SCHEME-GATE（scheme 门缺失） |
 

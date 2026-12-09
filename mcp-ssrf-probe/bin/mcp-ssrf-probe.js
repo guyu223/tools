@@ -130,9 +130,9 @@ function run(opts, srv, cFile, workDir) {
     console.error('目标:', (serverInfo.name || '?') + '@' + (serverInfo.version || '?'),
       '| 工具:', tool.name);
 
-    const before = snapshotDir(opts.watchDir);
     for (const p of probes) {
       process.stderr.write('probe ' + p.name + ' -> ' + p.url + '\n');
+      const before = snapshotDir(opts.watchDir); // 每个探针单独拍基线，避免上一探针的落盘被算进本次
       let text;
       try {
         text = await callTool(mcp, tool.name, buildArgs(tool, opts.argTemplate, p.url), opts.timeout);
@@ -167,7 +167,9 @@ function report(serverInfo, tool, results) {
     for (const f of r.files) console.log('  落盘: ' + f);
   }
   console.log('\n汇总:', JSON.stringify(counts));
-  if (counts['LEAK-CONTENT'] || counts['LEAK-FILE']) process.exitCode = 10;
+  const leaked = (counts['LEAK-CONTENT'] || 0) + (counts['LEAK-FILE'] || 0)
+    + (counts['NO-SCHEME-GATE'] || 0);
+  process.exit(leaked > 0 ? 10 : 0);
 }
 
 main();
