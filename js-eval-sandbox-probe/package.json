@@ -1,0 +1,9 @@
+{
+  "name": "js-eval-sandbox-probe",
+  "version": "1.0.0",
+  "description": "Probe JS expression / JSONPath evaluators for sandbox escapes: drives a payload corpus (nested-filter fast-path bypass, constructor/prototype chains, eval:false mitigation) and reports ESCAPE / ESCAPE-NOISY / BLOCKED / NO-ESCAPE per payload.",
+  "license": "MIT",
+  "bin": { "js-eval-sandbox-probe": "bin/js-eval-sandbox-probe.js" },
+  "engines": { "node": ">=22" },
+  "repository": "https://github.com/guyu223/tools/tree/main/js-eval-sandbox-probe"
+}
