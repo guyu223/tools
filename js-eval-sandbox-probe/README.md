@@ -22,7 +22,7 @@ node bin/js-eval-sandbox-probe.js --target expr-eval \
 ```
 
 - `--target`：内置适配器 `jsonpath-plus` 或 `expr-eval`。
-- `--module`：目标包的安装目录（含 `package.json` 与入口文件）。
+- `--module`：目标包的安装目录（含 `package.json` 与入口文件）；对 `jsonpath-plus` 也可给项目目录，适配器会自动取下面的 `node_modules/jsonpath-plus`。
 - `--payload`：只跑指定 id；`--list` 可列出语料 id。
 - `--canary`：canary 文件路径，默认 `os.tmpdir()/js-eval-probe.canary`。
 - `--fail-on-escape`：出现 ESCAPE / ESCAPE-NOISY 时以退出码 2 结束。

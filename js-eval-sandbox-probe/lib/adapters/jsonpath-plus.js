@@ -3,9 +3,18 @@
 // the SafeEval MemberExpression guard; the payloads below turn that into a
 // Function-constructor escape via a property descriptor and @@match.
 const path = require('path');
+const fs = require('fs');
+
+function resolvePackage(modulePath) {
+    const abs = path.resolve(modulePath);
+    if (fs.existsSync(path.join(abs, 'package.json'))) return abs;
+    const nested = path.join(abs, 'node_modules', 'jsonpath-plus');
+    if (fs.existsSync(path.join(nested, 'package.json'))) return nested;
+    throw new Error(`jsonpath-plus package not found under ${abs}`);
+}
 
 function load(modulePath) {
-    const pkgRoot = path.resolve(modulePath);
+    const pkgRoot = resolvePackage(modulePath);
     const { JSONPath } = require(pkgRoot);
     const pkg = require(path.join(pkgRoot, 'package.json'));
     return { JSONPath, version: pkg.version };
